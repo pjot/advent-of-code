@@ -30,6 +30,12 @@ def one(grid: Grid) -> int:
     return count
 
 def two(grid: Grid) -> int:
+    # The formula below to get one coordinate of a "side point"
+    # actually contains a divide by 2 at the end. I also used
+    # to have a separate check to avoid fractional points.
+    # 
+    # Comparing the "undivided" points against a doubled grid
+    # fixes both of those problems
     doubled_grid = {(2 * x, 2 * y) for x, y in grid}
     count = 0
 
